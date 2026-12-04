@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://david-fischer-tcs.github.io/sitemap.xml

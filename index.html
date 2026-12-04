@@ -132,6 +132,12 @@
     td:last-child { color: var(--muted); text-align: right; white-space: nowrap; }
 
     .addr { font-size: 0.92rem; }
+    .copy-mail {
+      font: 0.75rem system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--accent);
+      background: none; border: 1px solid var(--line); border-radius: 4px;
+      padding: 0.05rem 0.5rem; margin-left: 0.4rem; cursor: pointer; vertical-align: 0.1em;
+    }
+    .copy-mail:hover { border-color: var(--accent); }
     sub, sup { line-height: 0; }
 
     footer {
@@ -160,6 +166,32 @@
   <meta property="og:description" content="Postdoctoral researcher at CIIRC, Czech Technical University in Prague. Approximation and parameterized algorithms for scheduling problems.">
   <meta property="og:image" content="https://david-fischer-tcs.github.io/photo.jpg">
   <meta name="twitter:card" content="summary">
+  <!-- Structured data for search engines (who this page is about) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David Fischer",
+    "url": "https://david-fischer-tcs.github.io/",
+    "image": "https://david-fischer-tcs.github.io/photo.jpg",
+    "jobTitle": "Postdoctoral Researcher",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Czech Institute of Informatics, Robotics and Cybernetics (CIIRC), Czech Technical University in Prague",
+      "url": "https://www.ciirc.cvut.cz/"
+    },
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "Kiel University"},
+      {"@type": "CollegeOrUniversity", "name": "University of Würzburg"}
+    ],
+    "knowsAbout": ["Scheduling", "Approximation algorithms", "Parameterized algorithms", "Theoretical computer science", "Discrete mathematics"],
+    "sameAs": [
+      "https://orcid.org/0000-0001-8402-1818",
+      "https://scholar.google.com/citations?user=lcDDE-4AAAAJ",
+      "https://www.researchgate.net/profile/David-Fischer-28"
+    ]
+  }
+  </script>
 </head>
 <body>
 <!-- Icons: ORCID, Google Scholar, ResearchGate from Academicons by James Walsh (SIL OFL 1.1) -->
@@ -428,7 +460,7 @@
   <section id="contact">
     <h2>Contact</h2>
     <p>
-      david.fischer [at] cvut.cz<br>
+      david.fischer [at] cvut.cz<button type="button" class="copy-mail" aria-label="Copy email address">Copy</button><br>
       Czech Institute of Informatics, Robotics and Cybernetics<br>
       Czech Technical University in Prague<br>
       Jugoslávských partyzánů 1580/3, 160 00 Prague 6 – Dejvice, Czech Republic
@@ -461,6 +493,14 @@
       btn.setAttribute('aria-expanded', String(!box.hidden));
     });
   }
+  // Email is assembled here so it never appears in plain form in the page source
+  const mailBtn = document.querySelector('.copy-mail');
+  if (mailBtn) mailBtn.addEventListener('click', async () => {
+    const addr = ['david.fischer', 'cvut.cz'].join('@');
+    try { await navigator.clipboard.writeText(addr); mailBtn.textContent = 'Copied'; }
+    catch (e) { mailBtn.textContent = addr; }
+    setTimeout(() => { mailBtn.textContent = 'Copy'; }, 2000);
+  });
   for (const c of document.querySelectorAll('.bib .copy')) {
     c.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(c.previousElementSibling.textContent); c.textContent = 'Copied'; }
