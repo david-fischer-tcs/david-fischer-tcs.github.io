@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Fischer – Algorithms &amp; Scheduling Theory</title>
+  <meta name="description" content="David Fischer, postdoctoral researcher at CIIRC, Czech Technical University in Prague. Approximation and parameterized algorithms for scheduling problems.">
+  <style>
+    :root {
+      --bg: #fdfcfa;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --accent: #1d4e89;
+      --line: #e4e1db;
+      --card: #f5f3ef;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181c;
+        --text: #e6e6e3;
+        --muted: #9ba1a9;
+        --accent: #7fb0ec;
+        --line: #2c3036;
+        --card: #1e2126;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+      font-size: 1.075rem;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.4rem; }
+
+    /* top navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.4rem; gap: 1rem; }
+    nav .name { font-weight: 600; color: var(--text); white-space: nowrap; }
+    nav ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; overflow-x: auto; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* header / about */
+    header { padding: 3.5rem 0 1rem; }
+    .intro { display: flex; gap: 2rem; align-items: flex-start; }
+    .intro img {
+      width: 170px; height: 170px; object-fit: cover;
+      border-radius: 50%; flex-shrink: 0; background: #fff;
+    }
+    h1 { font-size: 2.2rem; margin: 0 0 0.2rem; line-height: 1.2; font-weight: 600; }
+    .role { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* sections */
+    section { padding: 2.2rem 0 0.6rem; border-top: 1px solid var(--line); margin-top: 1.6rem; }
+    h2 {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 1.2rem; font-weight: 600;
+    }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 0.6rem; }
+
+    /* research interests */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding: 0; list-style: none; }
+    .tags li {
+      background: var(--card); border: 1px solid var(--line);
+      padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.92rem;
+    }
+
+    /* publications */
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li { margin-bottom: 1.3rem; }
+    .pub-title { font-weight: 600; display: block; }
+    .pub-authors { display: block; }
+    .pub-authors .me { text-decoration: underline; text-underline-offset: 3px; }
+    .pub-venue { color: var(--muted); font-style: italic; display: block; }
+    .pub-links { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.82rem; }
+    .pub-links a {
+      display: inline-block; border: 1px solid var(--line); border-radius: 4px;
+      padding: 0 0.45rem; margin: 0.25rem 0.3rem 0 0;
+    }
+    .pub-links a:hover { border-color: var(--accent); text-decoration: none; }
+    .note { color: var(--muted); font-size: 0.95rem; }
+
+    /* timeline (experience / education) */
+    .timeline { list-style: none; padding: 0; margin: 0; }
+    .timeline li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .timeline .what { font-weight: 600; display: block; }
+    .timeline .where { display: block; }
+    .timeline .detail { color: var(--muted); font-size: 0.95rem; display: block; }
+
+    /* teaching table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+    td { padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { color: var(--muted); white-space: nowrap; width: 8.5rem; }
+    td:last-child { color: var(--muted); text-align: right; white-space: nowrap; }
+
+    .addr { font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.5rem 0 3rem;
+      color: var(--muted); font-size: 0.85rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      nav .name { display: none; }
+      .intro { flex-direction: column; align-items: center; text-align: center; }
+      .links { justify-content: center; }
+      .timeline li { grid-template-columns: 1fr; gap: 0; }
+      h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#">David Fischer</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ ABOUT ============ -->
+  <header>
+    <div class="intro">
+      <img src="photo.jpg" alt="Portrait of David Fischer">
+      <div>
+        <h1>David Fischer</h1>
+        <p class="role">Postdoctoral Researcher, Combinatorial Optimization Group<br>
+          Czech Institute of Informatics, Robotics and Cybernetics (CIIRC)<br>
+          Czech Technical University in Prague</p>
+        <p>
+          I am a researcher in theoretical computer science, working on algorithms for NP-hard
+          scheduling problems. My work focuses on approximation algorithms and parameterized
+          algorithms, studying problems in both offline and online settings.
+          I received my Ph.D. from Kiel University in 2025 under the supervision of
+          Prof. Klaus Jansen, and since 2026 I have been a postdoc in the Combinatorial Optimization Group at CIIRC in Prague,
+          hosted by Prof. Zdeněk Hanzálek.
+        </p>
+        <div class="links">
+          <a href="#contact">Contact</a>
+          <a href="cv.pdf">CV (PDF)</a>
+          <a href="https://scholar.google.com/citations?user=lcDDE-4AAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://orcid.org/0000-0001-8402-1818">ORCID</a>
+          <a href="https://www.researchgate.net/profile/David-Fischer-28">ResearchGate</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <h2>Research</h2>
+    <p>
+      My research is about the design and analysis of algorithms for scheduling problems.
+      I develop constant-factor approximation algorithms, for example for coupled task scheduling
+      and preemptive scheduling with batch setup times, and study scheduling on uniform machines
+      from several angles: different objective functions, offline and online
+      (robust) settings, and both parameterized and approximation algorithms.
+    </p>
+    <ul class="tags">
+      <li>Scheduling theory</li>
+      <li>Approximation algorithms</li>
+      <li>Parameterized algorithms</li>
+      <li>Online &amp; robust algorithms</li>
+      <li>Combinatorial optimization</li>
+    </ul>
+    <h3>Coauthors</h3>
+    <p class="note">Hauke Brinkop, Max A. Deppert, Péter Györgyi, Klaus Jansen</p>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="note">Authors are listed in alphabetical order, as is customary in theoretical computer science.</p>
+
+    <h3>Conference &amp; Journal Papers</h3>
+    <ul class="pubs">
+      <li>
+        <span class="pub-title">A (4/3+ε)-Approximation for Preemptive Scheduling with Batch Setup Times</span>
+        <span class="pub-authors">Max A. Deppert, <span class="me">David Fischer</span>, Klaus Jansen</span>
+        <span class="pub-venue">LATIN 2026</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2508.14528">arXiv</a></span>
+      </li>
+      <li>
+        <span class="pub-title">Robust Scheduling on Uniform Machines – New Results Using a Relaxed Approximation Guarantee</span>
+        <span class="pub-authors">Hauke Brinkop, <span class="me">David Fischer</span>, Klaus Jansen</span>
+        <span class="pub-venue">WAOA 2025, LNCS 16077, pp. 111–126</span>
+        <span class="pub-links"><a href="https://doi.org/10.1007/978-3-032-06706-7_8">DOI</a><a href="https://arxiv.org/abs/2508.08979">arXiv</a></span>
+      </li>
+      <li>
+        <span class="pub-title">Approximation Algorithms for Coupled Task Scheduling Minimizing the Sum of Completion Times</span>
+        <span class="pub-authors"><span class="me">David Fischer</span>, Péter Györgyi</span>
+        <span class="pub-venue">Annals of Operations Research 328(2), pp. 1387–1408, 2023</span>
+        <span class="pub-links"><a href="https://doi.org/10.1007/s10479-023-05322-5">DOI</a></span>
+      </li>
+    </ul>
+
+    <h3>Preprints</h3>
+    <ul class="pubs">
+      <li>
+        <span class="pub-title">High Multiplicity Scheduling on Uniform Machines in FPT-Time</span>
+        <span class="pub-authors">Hauke Brinkop, <span class="me">David Fischer</span>, Klaus Jansen</span>
+        <span class="pub-venue">arXiv preprint, 2022</span>
+        <span class="pub-links"><a href="https://arxiv.org/abs/2203.01741">arXiv</a></span>
+      </li>
+    </ul>
+
+    <h3>Thesis</h3>
+    <ul class="pubs">
+      <li>
+        <span class="pub-title">Approximation and Parameterized Algorithms for Scheduling Problems</span>
+        <span class="pub-venue">Ph.D. thesis, Kiel University, 2025</span>
+        <span class="pub-links"><a href="https://macau.uni-kiel.de/receive/macau_mods_00007478">Repository</a><a href="https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/macau_derivate_00008987/Dissertation_Fischer.pdf">PDF</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li>
+        <span class="date">2026 – present</span>
+        <span>
+          <span class="what">Postdoctoral Researcher</span>
+          <span class="where">CIIRC, Czech Technical University in Prague</span>
+          <span class="detail">Combinatorial Optimization Group, hosted by Prof. Zdeněk Hanzálek</span>
+        </span>
+      </li>
+      <li>
+        <span class="date">2024 – 2025</span>
+        <span>
+          <span class="what">Research Assistant</span>
+          <span class="where">Helmut Schmidt University, Hamburg</span>
+        </span>
+      </li>
+      <li>
+        <span class="date">2023 – 2024</span>
+        <span>
+          <span class="what">Research Assistant</span>
+          <span class="where">Kiel University</span>
+        </span>
+      </li>
+      <li>
+        <span class="date">2021 – 2023</span>
+        <span>
+          <span class="what">Research Assistant</span>
+          <span class="where">Hamburg University of Technology</span>
+        </span>
+      </li>
+    </ul>
+
+    <h3>Education</h3>
+    <ul class="timeline">
+      <li>
+        <span class="date">2021 – 2025</span>
+        <span>
+          <span class="what">Ph.D. (Dr. rer. nat.)</span>
+          <span class="where">Kiel University</span>
+          <span class="detail">Advisor: Prof. Klaus Jansen</span>
+        </span>
+      </li>
+      <li>
+        <span class="date">2017 – 2021</span>
+        <span>
+          <span class="what">M.Sc. in Computer Science</span>
+          <span class="where">University of Würzburg</span>
+          <span class="detail">Specialization in Algorithms and Theory</span>
+        </span>
+      </li>
+      <li>
+        <span class="date">2014 – 2017</span>
+        <span>
+          <span class="what">B.Sc. in Computer Science</span>
+          <span class="where">University of Würzburg</span>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ TEACHING ============ -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <table>
+      <tr><td>2026</td><td>Combinatorial Optimization<br><span class="note">Czech Technical University in Prague</span></td><td>Teaching Assistant</td></tr>
+      <tr><td>2025</td><td>Proof Techniques<br><span class="note">Helmut Schmidt University</span></td><td>Lecturer &amp; TA</td></tr>
+      <tr><td>2025</td><td>Scheduling Theory<br><span class="note">Helmut Schmidt University</span></td><td>Teaching Assistant</td></tr>
+      <tr><td>2024</td><td>Logistics Management (Seminar)<br><span class="note">Helmut Schmidt University</span></td><td>Teaching Assistant</td></tr>
+      <tr><td>2024</td><td>Analysis of Algorithms and Complexity Theory<br><span class="note">Kiel University</span></td><td>Teaching Assistant</td></tr>
+      <tr><td>2023 – 2024</td><td>Computation and Logic<br><span class="note">Kiel University</span></td><td>Teaching Assistant</td></tr>
+      <tr><td>2019 – 2020</td><td>Cryptography and Data Security<br><span class="note">University of Würzburg</span></td><td>Teaching Assistant</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ TALKS & SERVICE ============ -->
+  <section id="service">
+    <h2>Talks &amp; Service</h2>
+    <h3>Talks</h3>
+    <ul class="timeline">
+      <li><span class="date">2026</span><span>LATIN 2026: <em>A (4/3+ε)-Approximation for Preemptive Scheduling with Batch Setup Times</em></span></li>
+      <li><span class="date">2025</span><span>WAOA 2025: <em>Robust Scheduling on Uniform Machines – New Results Using a Relaxed Approximation Guarantee</em></span></li>
+    </ul>
+    <h3>Organization</h3>
+    <p>Principal technical organiser, doORlog 2025 Workshop</p>
+    <h3>Reviewing</h3>
+    <p><strong>Conferences:</strong> ICALP 2026, RTNS 2026, SEA 2023, WAOA 2021 (subreviewer)<br>
+       <strong>Journals:</strong> European Journal of Operational Research (2024, 2025), Discrete Mathematics &amp; Theoretical Computer Science (2023)</p>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      david.fischer [at] cvut.cz<br>
+      Czech Institute of Informatics, Robotics and Cybernetics<br>
+      Czech Technical University in Prague<br>
+      Jugoslávských partyzánů 1580/3, 160 00 Prague 6 – Dejvice, Czech Republic
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 David Fischer</div>
+</footer>
+
+</body>
+</html>
