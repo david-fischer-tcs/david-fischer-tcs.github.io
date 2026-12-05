@@ -135,6 +135,9 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
     td { padding: 0.45rem 0.5rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
+    #teaching h3 { font-size: 0.98rem; margin: 1.3rem 0 0.3rem; }
+    #teaching h3:first-of-type { margin-top: 0; }
+    @media (max-width: 640px) { #teaching td:first-child { width: 5.8rem; white-space: normal; } }
     td:first-child { color: var(--muted); white-space: nowrap; width: 8.5rem; }
     td:last-child { color: var(--muted); text-align: right; white-space: nowrap; }
 
@@ -479,14 +482,24 @@
   <!-- ============ TEACHING ============ -->
   <section id="teaching">
     <h2>Teaching</h2>
+    <h3>Czech Technical University in Prague</h3>
     <table>
-      <tr><td>2026 – 2027</td><td>Combinatorial Optimization<br><span class="note">Czech Technical University in Prague</span></td><td>TA</td></tr>
-      <tr><td>2025</td><td>Proof Techniques<br><span class="note">Helmut Schmidt University</span></td><td>Lecturer &amp; TA</td></tr>
-      <tr><td>2025</td><td>Scheduling Theory<br><span class="note">Helmut Schmidt University</span></td><td>TA</td></tr>
-      <tr><td>2024</td><td>Logistics Management (Seminar)<br><span class="note">Helmut Schmidt University</span></td><td>TA</td></tr>
-      <tr><td>2024</td><td>Analysis of Algorithms and Complexity Theory<br><span class="note">Kiel University</span></td><td>TA</td></tr>
-      <tr><td>2023 – 2024</td><td>Computation and Logic<br><span class="note">Kiel University</span></td><td>TA</td></tr>
-      <tr><td>2019 – 2020</td><td>Cryptography and Data Security<br><span class="note">University of Würzburg</span></td><td>TA</td></tr>
+      <tr><td>2026 – 2027</td><td>Combinatorial Optimization</td><td>TA</td></tr>
+    </table>
+    <h3>Helmut Schmidt University, Hamburg</h3>
+    <table>
+      <tr><td>2025</td><td>Proof Techniques</td><td>Lecturer &amp; TA</td></tr>
+      <tr><td>2025</td><td>Scheduling Theory</td><td>TA</td></tr>
+      <tr><td>2024</td><td>Logistics Management (Seminar)</td><td>TA</td></tr>
+    </table>
+    <h3>Kiel University</h3>
+    <table>
+      <tr><td>2024</td><td>Analysis of Algorithms and Complexity Theory</td><td>TA</td></tr>
+      <tr><td>2023 – 2024</td><td>Computation and Logic</td><td>TA</td></tr>
+    </table>
+    <h3>University of Würzburg</h3>
+    <table>
+      <tr><td>2019 – 2020</td><td>Cryptography and Data Security</td><td>TA</td></tr>
     </table>
   </section>
 
